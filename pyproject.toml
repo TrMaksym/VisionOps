@@ -1,0 +1,21 @@
+[project]
+name = "visionops"
+version = "0.1.0"
+description = "Autonomous Media Monitoring & Hybrid Search Platform"
+authors = [
+    {name = "Maximus Champion",email = "maximuschampion2002@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi (>=0.168.4,<0.169.0)",
+    "uvicorn[standart] (>=0.58.0,<0.59.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
