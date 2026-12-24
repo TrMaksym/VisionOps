@@ -55,3 +55,9 @@ class MediaJobRead(MediaJobBase):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class MediaJobStatusUpdate(BaseModel):
+    status: JobStatus
+    progress_pct: int | None = Field(default=None, ge=0, le=100)
+    error_message: str | None = None
