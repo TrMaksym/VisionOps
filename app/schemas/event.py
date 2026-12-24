@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.common import BBox
 
@@ -6,6 +6,7 @@ from app.schemas.common import BBox
 class EventBase(BaseModel):
     label: str = Field(
         min_length=1,
+        max_length=100,
     )
     confidence: float = Field(
         ge=0.0,
@@ -15,7 +16,14 @@ class EventBase(BaseModel):
         ge=0.0,
     )
     bbox: BBox
-    snapshot_s3_key: str | None = None
+    snapshot_s3_key: str = Field(
+        min_length=1,
+        max_length=512,
+    )
+
+
+class EventCreate(EventBase):
+    job_id: int
 
 
 class EventRead(EventBase):
