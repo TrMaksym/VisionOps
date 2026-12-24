@@ -11,3 +11,13 @@ class DocumentRead(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class DocumentBase(BaseModel):
+    content: str
+    job_id: int
+    chunk_index: int = Field(ge=0)
+
+
+class DocumentCreate(DocumentBase):
+    embedding: list[float]
